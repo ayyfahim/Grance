@@ -1,6 +1,6 @@
-# Zen Mac Tab Switcher
+# Grance ✨
 
-A macOS Cmd+Tab–style Ctrl+Tab switcher for [Zen Browser](https://zen-browser.app).
+A [Ctrl+Tab switcher](zen-mac-tab-switcher.uc.js) with live previews and a [customizable homepage](#zen-home) with six themes for [Zen Browser](https://zen-browser.app).
 
 ![Demo: hold Ctrl+Tab, cycle, release](screenshots/demo.gif)
 
@@ -12,13 +12,13 @@ A macOS Cmd+Tab–style Ctrl+Tab switcher for [Zen Browser](https://zen-browser.
 
 ![Alpine, Meadow, Midnight, Cove, Solstice and Orbit](screenshots/zen-home.jpg)
 
-The installer built from this checkout includes a local homepage and new tab page. Existing releases may only include the switcher. To preview Zen Home without installing, open [index.html](installer/internal/core/zen-home/index.html) from a downloaded checkout in your browser.
+The installer built from this checkout includes a local homepage and new tab page. To preview Zen Home without installing, open [index.html](installer/internal/core/zen-home/index.html) from a downloaded checkout in your browser.
 
 Choose a theme at the bottom and use the sliders at the top right to hide the picker, customize the greeting, hide shortcuts or use 24-hour time. Press **/** to search with Google or type a URL. **Focus** starts a 25-minute countdown. Click again to stop it. Preferences and the countdown use local storage.
 
 The loader sets session defaults and respects saved homepage preferences and existing new tab overrides. If Ctrl+T opens the floating URL bar, set `zen.urlbar.replace-newtab` to false in about:config. To keep only the switcher, set the boolean `zen.mac-tab-switcher.home.enabled` to false and restart Zen. Installing the bare switcher userscript alone also leaves Home unchanged.
 
-## What it does
+## Ctrl+Tab switcher
 
 - Hold **Ctrl** and tap **Tab**. A frosted-glass panel appears in the middle of the window with live previews of your tabs, most recently used first. Each preview has a favicon badge, and the highlighted tab shows its title and site.
 - Spring animations throughout. The panel pops in, the highlight glides between previews, and when you release Ctrl the chosen preview zooms into the page, like clicking a window in Mission Control.
@@ -40,7 +40,7 @@ The loader sets session defaults and respects saved homepage preferences and exi
 
 ## Install
 
-**[Download the latest release](https://github.com/ayyfahim/Ctrl-Tab-Zen/releases/latest)** and close Zen first. Every installer finds Zen and your profile by itself, installs everything and clears Zen's startup cache. Run it again to **update** or **uninstall** (it asks which).
+Until the first [Grance release](https://github.com/ayyfahim/Grance/releases), use the source code. The download instructions and commands below require a published release. Close Zen before installing. Every installer finds Zen and your profile by itself, installs everything and clears Zen's startup cache. Run it again to **update** or **uninstall** (it asks which).
 
 | System | Download | How |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Then start Zen, hold Ctrl and press Tab.
 ### macOS and Linux: one command
 
 ```sh
-curl -fsSL https://github.com/ayyfahim/Ctrl-Tab-Zen/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/ayyfahim/Grance/releases/latest/download/install.sh | bash
 ```
 
 Don't run it with `sudo`. If Zen's program folder belongs to the system (for example `/opt/zen-browser-bin` from the AUR), it asks for your password itself, and only for that folder. Your profile files stay yours. Downloads are checked against the release's `SHA256SUMS`.
@@ -62,7 +62,7 @@ Don't run it with `sudo`. If Zen's program folder belongs to the system (for exa
 Pass options after `bash -s --`:
 
 ```sh
-curl -fsSL https://github.com/ayyfahim/Ctrl-Tab-Zen/releases/latest/download/install.sh | bash -s -- --uninstall
+curl -fsSL https://github.com/ayyfahim/Grance/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
 It finds Zen through the running process, launchers on `PATH`, desktop entries and the usual folders (`~/.tarball-installations/zen` from Zen's own install script, `/opt`, `/usr/lib`, `/Applications`, Spotlight on macOS). Profiles are looked up in `~/.zen`, `~/.config/zen` and `~/Library/Application Support/zen`.

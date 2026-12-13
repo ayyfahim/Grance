@@ -19,6 +19,6 @@ again after each Zen update; your settings are kept.
 To remove it, open "Uninstall Zen Mac Tab Switcher.command" the same way.
 
 Prefer the terminal? This does the same thing:
-  curl -fsSL https://github.com/ayyfahim/Ctrl-Tab-Zen/releases/latest/download/install.sh | bash
+  curl -fsSL https://github.com/ayyfahim/Grance/releases/latest/download/install.sh | bash
 
-More: https://github.com/ayyfahim/Ctrl-Tab-Zen
+More: https://github.com/ayyfahim/Grance

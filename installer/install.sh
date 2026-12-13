@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Zen Mac Tab Switcher: install, update or uninstall on macOS and Linux.
 #
-#   curl -fsSL https://github.com/ayyfahim/Ctrl-Tab-Zen/releases/latest/download/install.sh | bash
+#   curl -fsSL https://github.com/ayyfahim/Grance/releases/latest/download/install.sh | bash
 #
 # Pass options after "bash -s --", for example:
 #   curl -fsSL .../install.sh | bash -s -- --uninstall
@@ -12,7 +12,7 @@
 #   ZMTS_BASE_URL  download from here instead of GitHub (mirrors, testing)
 set -euo pipefail
 
-REPO="ayyfahim/Ctrl-Tab-Zen"
+REPO="ayyfahim/Grance"
 NAME="zen-mac-tab-switcher"
 
 fail() {
