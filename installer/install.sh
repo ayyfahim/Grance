@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Zen Mac Tab Switcher: install, update or uninstall on macOS and Linux.
+# Grance: install, update or uninstall on macOS and Linux.
 #
 #   curl -fsSL https://github.com/ayyfahim/Grance/releases/latest/download/install.sh | bash
 #
@@ -8,12 +8,12 @@
 #   curl -fsSL .../install.sh | bash -s -- --yes --zen-dir ~/zen
 #
 # Environment:
-#   ZMTS_VERSION   release to install, e.g. v1.1.0 (default: latest)
+#   ZMTS_VERSION   release to install, e.g. v1.2.0 (default: latest)
 #   ZMTS_BASE_URL  download from here instead of GitHub (mirrors, testing)
 set -euo pipefail
 
 REPO="ayyfahim/Grance"
-NAME="zen-mac-tab-switcher"
+NAME="grance"
 
 fail() {
   printf '\033[1;31m✗\033[0m %s\n' "$*" >&2
@@ -29,7 +29,7 @@ fi
 case "$(uname -s)" in
   Linux) os=linux ;;
   Darwin) os=macos ;;
-  *) fail "This script is for macOS and Linux. On Windows, download ZenMacTabSwitcher-Setup.exe from https://github.com/$REPO/releases/latest" ;;
+  *) fail "This script is for macOS and Linux. On Windows, download Grance-Setup.exe from https://github.com/$REPO/releases/latest" ;;
 esac
 case "$(uname -m)" in
   x86_64 | amd64) arch=amd64 ;;

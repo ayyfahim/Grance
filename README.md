@@ -40,13 +40,13 @@ The loader sets session defaults and respects saved homepage preferences and exi
 
 ## Install
 
-Until the first [Grance release](https://github.com/ayyfahim/Grance/releases), use the source code. The download instructions and commands below require a published release. Close Zen before installing. Every installer finds Zen and your profile by itself, installs everything and clears Zen's startup cache. Run it again to **update** or **uninstall** (it asks which).
+**[Download Grance](https://github.com/ayyfahim/Grance/releases/latest)** for Ctrl+Tab and Zen Home. Close Zen before installing. Every installer finds Zen and your profile by itself, installs everything and clears Zen's startup cache. Run it again to **update** or **uninstall** (it asks which).
 
 | System | Download | How |
 | --- | --- | --- |
-| Windows (x64) | `ZenMacTabSwitcher-Setup.exe` | Run it and click **OK** |
-| Windows (ARM) | `ZenMacTabSwitcher-Setup-arm64.exe` | Run it and click **OK** |
-| macOS | `ZenMacTabSwitcher-macOS.zip` | Unzip, right-click **Install Zen Mac Tab Switcher.command** → **Open** |
+| Windows (x64) | `Grance-Setup.exe` | Run it and click **OK** |
+| Windows (ARM) | `Grance-Setup-arm64.exe` | Run it and click **OK** |
+| macOS | `Grance-macOS.zip` | Unzip, right-click **Install Grance.command** → **Open** |
 | macOS / Linux | one terminal command | see below |
 
 Then start Zen, hold Ctrl and press Tab.
@@ -144,7 +144,7 @@ Run the installer again and choose **uninstall** (or pass `--uninstall`). By han
 
 - **Description:** Just ctrl+tab and see the magic in Zen Browser
 - **Suggested GitHub topics:** `zen-browser`, `firefox`, `tab-switcher`, `ctrl-tab`, `userchrome`, `userchrome-js`, `fx-autoconfig`, `javascript`, `macos-style`, `go`, `windows-installer`
-- **Version:** 1.1.0 (see [CHANGELOG](CHANGELOG.md))
+- **Version:** 1.2.0 (see [CHANGELOG](CHANGELOG.md))
 - **Tests:** `cd installer && go test ./...` and `cd tests/userscript && npm ci && npm test`. CI runs both on every pull request.
 - **Releasing:** bump `@version` in `zen-mac-tab-switcher.uc.js`, add a `## x.y.z` section to the CHANGELOG, then push a tag `vx.y.z`. GitHub Actions tests, builds and publishes the release with all installers attached.
 - **License:** none specified yet. The bundled `installer/assets/fx/` files carry their own license (fx-autoconfig).

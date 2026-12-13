@@ -1,15 +1,15 @@
 name: Release
 
-# Push a tag like v1.1.0 to publish a release with every installer attached.
+# Push a tag like v1.2.0 to publish a release with every installer attached.
 # The version in the tag must match "@version" in zen-mac-tab-switcher.uc.js,
-# and CHANGELOG.md needs a "## 1.1.0" section (it becomes the release notes).
+# and CHANGELOG.md needs a "## 1.2.0" section (it becomes the release notes).
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to (re)build, e.g. v1.1.0
+        description: Existing tag to (re)build, e.g. v1.2.0
         required: true
 
 permissions:
@@ -65,6 +65,9 @@ jobs:
           go install github.com/tc-hib/go-winres@v0.3.3
           installer/build.sh
 
+      - name: Verify both features in every installer
+        run: python3 installer/verify_release.py
+
       - name: Write release notes
         run: |
           notes="$(awk -v v="## $VERSION" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md)"
@@ -76,12 +79,12 @@ jobs:
 
           | System | Download | How |
           | --- | --- | --- |
-          | **Windows** (x64) | [ZenMacTabSwitcher-Setup.exe]($base/ZenMacTabSwitcher-Setup.exe) | Run it and click **OK** |
-          | **Windows** (ARM) | [ZenMacTabSwitcher-Setup-arm64.exe]($base/ZenMacTabSwitcher-Setup-arm64.exe) | Run it and click **OK** |
-          | **macOS** | [ZenMacTabSwitcher-macOS.zip]($base/ZenMacTabSwitcher-macOS.zip) | Unzip, right-click **Install Zen Mac Tab Switcher.command** → **Open** |
+          | **Windows** (x64) | [Grance-Setup.exe]($base/Grance-Setup.exe) | Run it and click **OK** |
+          | **Windows** (ARM) | [Grance-Setup-arm64.exe]($base/Grance-Setup-arm64.exe) | Run it and click **OK** |
+          | **macOS** | [Grance-macOS.zip]($base/Grance-macOS.zip) | Unzip, right-click **Install Grance.command** → **Open** |
           | **macOS / Linux** | Terminal | \`curl -fsSL https://github.com/$GITHUB_REPOSITORY/releases/latest/download/install.sh \| bash\` |
 
-          Prefer to set it up by hand? Download \`zen-mac-tab-switcher.uc.js\` and follow the [manual steps](https://github.com/$GITHUB_REPOSITORY#install-by-hand).
+          For the switcher alone, download \`zen-mac-tab-switcher.uc.js\` and follow the [manual steps](https://github.com/$GITHUB_REPOSITORY#install-by-hand).
 
           ## What's new
 
@@ -98,5 +101,5 @@ jobs:
             gh release upload "$TAG" dist/* --clobber
             gh release edit "$TAG" --notes-file notes.md
           else
-            gh release create "$TAG" dist/* --title "Zen Mac Tab Switcher $VERSION" --notes-file notes.md --verify-tag
+            gh release create "$TAG" dist/* --title "Grance ✨ $VERSION" --notes-file notes.md --verify-tag
           fi

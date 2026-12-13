@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+First Grance release for Zen Browser. Every installer includes both features.
+
+- **Ctrl+Tab** shows live previews in recent order, with workspace colors and rounded corners.
+- **Zen Home** includes six themes, search, editable shortcuts, a clock and a 25-minute focus timer.
+- Facebook and X icons work offline alongside the built-in shortcuts. Custom site icons load in the background.
+- Zen Home has its own tab icon and follows light and dark workspace colors.
+
 ## 1.1.0
 
 ### New

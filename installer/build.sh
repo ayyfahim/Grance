@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds every release file into dist/ from any OS with Go 1.25+.
 #
-#   VERSION=1.1.0 installer/build.sh
+#   VERSION=1.2.0 installer/build.sh
 #
 # The Windows icon and version info need go-winres once:
 #   go install github.com/tc-hib/go-winres@v0.3.3
@@ -12,7 +12,7 @@ cd "$(dirname "$0")"
 VERSION="${VERSION:-$(sed -n 's|^// @version *||p' ../zen-mac-tab-switcher.uc.js | head -1)}"
 VERSION="${VERSION#v}"
 DIST="$(pwd)/../dist"
-NAME=zen-mac-tab-switcher
+NAME=grance
 LDFLAGS="-s -w -X main.version=$VERSION"
 
 rm -rf "$DIST"
@@ -34,8 +34,8 @@ if [ -n "$WINRES" ]; then
 else
   echo "  (go-winres not found: Windows builds will have no icon)" >&2
 fi
-build windows amd64 "$DIST/ZenMacTabSwitcher-Setup.exe" "-H windowsgui"
-build windows arm64 "$DIST/ZenMacTabSwitcher-Setup-arm64.exe" "-H windowsgui"
+build windows amd64 "$DIST/Grance-Setup.exe" "-H windowsgui"
+build windows arm64 "$DIST/Grance-Setup-arm64.exe" "-H windowsgui"
 rm -f rsrc_windows_*.syso
 
 # ---- Linux: plain binaries, used by install.sh
@@ -48,14 +48,14 @@ build darwin amd64 "$DIST/$NAME-macos-amd64"
 
 MAC="$(mktemp -d)"
 trap 'rm -rf "$MAC"' EXIT
-APPDIR="$MAC/Zen Mac Tab Switcher"
+APPDIR="$MAC/Grance"
 mkdir -p "$APPDIR/.bin"
 cp "$DIST/$NAME-macos-arm64" "$DIST/$NAME-macos-amd64" "$APPDIR/.bin/"
-cp macos/Install.command "$APPDIR/Install Zen Mac Tab Switcher.command"
-cp macos/Uninstall.command "$APPDIR/Uninstall Zen Mac Tab Switcher.command"
+cp macos/Install.command "$APPDIR/Install Grance.command"
+cp macos/Uninstall.command "$APPDIR/Uninstall Grance.command"
 cp macos/README.txt "$APPDIR/README.txt"
 chmod 755 "$APPDIR"/*.command "$APPDIR"/.bin/*
-(cd "$MAC" && zip -qry "$DIST/ZenMacTabSwitcher-macOS.zip" "Zen Mac Tab Switcher")
+(cd "$MAC" && zip -qry "$DIST/Grance-macOS.zip" "Grance")
 
 # ---- the curl | bash script and the bare userscript
 cp install.sh "$DIST/install.sh"

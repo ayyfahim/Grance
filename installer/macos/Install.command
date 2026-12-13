@@ -1,10 +1,10 @@
 #!/bin/bash
-# Double-click to install, update or uninstall Zen Mac Tab Switcher.
+# Double-click to install, update or uninstall Grance.
 cd "$(dirname "$0")" || exit 1
 
 case "$(uname -m)" in
-  arm64) bin=".bin/zen-mac-tab-switcher-macos-arm64" ;;
-  *) bin=".bin/zen-mac-tab-switcher-macos-amd64" ;;
+  arm64) bin=".bin/grance-macos-arm64" ;;
+  *) bin=".bin/grance-macos-amd64" ;;
 esac
 
 # Files downloaded with a browser are quarantined, and macOS refuses to run a
@@ -12,7 +12,7 @@ esac
 # the installer it comes with too.
 xattr -dr com.apple.quarantine .bin 2>/dev/null
 
-ZMTS_COMMAND="\"$PWD/Install Zen Mac Tab Switcher.command\"" "$bin" "$@"
+ZMTS_COMMAND="\"$PWD/Install Grance.command\"" "$bin" "$@"
 status=$?
 
 echo

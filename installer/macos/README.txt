@@ -1,8 +1,8 @@
-Zen Mac Tab Switcher for macOS
+Grance for macOS
 ==============================
 
 1. Quit Zen (Cmd+Q).
-2. Right-click "Install Zen Mac Tab Switcher.command" and choose Open.
+2. Right-click "Install Grance.command" and choose Open.
    (macOS asks the first time because the file isn't from the App Store.
    Click Open in that dialog. If there is no Open button, go to
    System Settings > Privacy & Security and click "Open Anyway".)
@@ -16,7 +16,7 @@ installer again.
 Updating Zen replaces Zen.app and removes the loader. Run the installer
 again after each Zen update; your settings are kept.
 
-To remove it, open "Uninstall Zen Mac Tab Switcher.command" the same way.
+To remove it, open "Uninstall Grance.command" the same way.
 
 Prefer the terminal? This does the same thing:
   curl -fsSL https://github.com/ayyfahim/Grance/releases/latest/download/install.sh | bash

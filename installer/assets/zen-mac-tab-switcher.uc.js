@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Zen Mac Tab Switcher
-// @version         1.1.0
+// @version         1.2.0
 // @description     macOS Cmd+Tab-style Ctrl+Tab switcher for Zen: glass HUD, live tab previews, spring animations.
 // @include         main
 // ==/UserScript==

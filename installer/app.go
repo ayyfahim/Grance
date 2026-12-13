@@ -1,4 +1,4 @@
-// Zen Mac Tab Switcher installer.
+// Grance installer.
 //
 // Finds Zen and its profile, copies the fx-autoconfig loader and the switcher
 // script, and clears the startup cache. Run it again to update or uninstall.
@@ -25,7 +25,7 @@ var embedded embed.FS
 
 var version = "dev"
 
-const title = "Zen Mac Tab Switcher + Zen Home"
+const title = "Grance — Ctrl+Tab + Zen Home"
 
 // Exit codes (also used by the elevated helper process).
 const (
