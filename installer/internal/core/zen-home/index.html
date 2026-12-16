@@ -6,17 +6,70 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40' fill='%23172940' stroke='white' stroke-width='2.3'%3E%3Ccircle r='18'/%3E%3Ccircle r='13'/%3E%3Ccircle r='8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="home.css">
 <body class="lake">
+<div id="backdrop" aria-hidden="true">
+  <div id="backdropPhoto"></div>
+  <div id="backdropTint"></div>
+</div>
 <header>
 <svg width="35" height="35" viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="2.3" aria-label="Zen"><circle r="18"/><circle r="13"/><circle r="8"/></svg>
 <button id="focus" title="Start a 25-minute focus timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8.5"/><path d="M12 13l3-4M10 1h4"/></svg><b>Focus</b></button>
 <button id="settings" aria-label="Customize" title="Customize" popovertarget="options"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
 </header>
 <div popover id="options">
-<strong>Customize</strong>
-<label>24-hour clock <input type="checkbox" id="military"></label>
-<label>Show shortcuts <input type="checkbox" id="shortcuts" checked></label>
-<label>Show theme picker <input type="checkbox" id="picker" checked></label>
-<label>Name <input id="person" value="" placeholder="Your name" maxlength="22"></label>
+  <div class="opt-head">
+    <strong>Customize</strong>
+    <button type="button" id="resetLook" title="Reset wallpaper and gradient settings">Reset look</button>
+  </div>
+
+  <div class="opt-section">
+    <div class="opt-title">Appearance</div>
+    <div class="segmented" id="schemeGroup" role="radiogroup" aria-label="Color mode">
+      <button type="button" data-scheme="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-scheme="light" aria-pressed="false">Light</button>
+      <button type="button" data-scheme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <div class="opt-section">
+    <div class="opt-title">Background image</div>
+    <div class="bg-picker" id="bgDropZone">
+      <div id="bgPreview" aria-hidden="true"></div>
+      <div class="bg-actions">
+        <button type="button" id="pickBg">Choose image</button>
+        <button type="button" id="clearBg" hidden>Default</button>
+      </div>
+      <input type="file" id="bgFile" accept="image/*" hidden>
+    </div>
+  </div>
+
+  <div class="opt-section">
+    <div class="opt-title">Opacity &amp; gradient</div>
+    <label class="range-row">
+      <span>Wallpaper opacity <em id="bgOpacityVal">100%</em></span>
+      <input type="range" id="bgOpacity" min="0" max="100" value="100">
+    </label>
+    <label class="range-row">
+      <span>Top blend fade <em id="bgFadeVal">45%</em></span>
+      <input type="range" id="bgFade" min="0" max="100" value="45">
+    </label>
+    <label class="range-row">
+      <span>Gradient tint <em id="gradOpacityVal">35%</em></span>
+      <input type="range" id="gradOpacity" min="0" max="100" value="35">
+    </label>
+    <div class="color-row">
+      <label class="color-chip">Top <input type="color" id="gradTop" value="#1b2a4a"></label>
+      <label class="color-chip">Bottom <input type="color" id="gradBottom" value="#12303a"></label>
+      <button type="button" id="gradAuto" title="Match gradient to active theme">Auto</button>
+    </div>
+  </div>
+
+  <div class="opt-section">
+    <div class="opt-title">Layout</div>
+    <label>24-hour clock <input type="checkbox" id="military"></label>
+    <label>Show shortcuts <input type="checkbox" id="shortcuts" checked></label>
+    <label>Show theme picker <input type="checkbox" id="picker" checked></label>
+    <label>Name <input id="person" value="" placeholder="Your name" maxlength="22"></label>
+  </div>
 </div>
 <main>
 <section>
