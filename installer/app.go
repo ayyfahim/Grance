@@ -25,7 +25,7 @@ var embedded embed.FS
 
 var version = "dev"
 
-const title = "Grance — Ctrl+Tab + Zen Home"
+const title = "Grance — Ctrl+Tab, Zen Home & Liquid Glass"
 
 // Exit codes (also used by the elevated helper process).
 const (
@@ -174,7 +174,7 @@ func run(args []string) int {
 			}
 		default:
 			if !confirm("Install " + title + "?\n\n" + info +
-				"\nThis adds a macOS-style Ctrl+Tab switcher and a customizable home and new tab page to Zen.") {
+				"\nThis adds a macOS-style Ctrl+Tab switcher, a customizable home and new tab page, and GPU-powered Sleek Liquid Glass to Zen.") {
 				return canceled()
 			}
 		}
@@ -214,8 +214,9 @@ func run(args []string) int {
 	if err := do(core.PartProfile); err != nil {
 		return finish(opts, err, "")
 	}
+	applyPlatformGlass(zen.Dir, target.ProfileDir, uninstall, log)
 
-	done := "Installed.\n\nOpen a new tab for Zen Home. Hold Ctrl and press Tab to switch tabs."
+	done := "Installed.\n\nStart Zen to enjoy Sleek Liquid Glass, open a new tab for Zen Home, and hold Ctrl + Tab to switch tabs."
 	if uninstall {
 		done = "Uninstalled.\n\nZen's normal Ctrl+Tab is back."
 	} else if updateHint != "" {

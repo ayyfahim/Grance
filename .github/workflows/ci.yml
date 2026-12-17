@@ -48,6 +48,7 @@ jobs:
           cache: npm
           cache-dependency-path: tests/userscript/package-lock.json
       - run: node --check ../../zen-mac-tab-switcher.uc.js
+      - run: node --check ../../installer/internal/core/zen-liquid-glass.uc.js
       - run: npm ci
       - run: npm test
 

@@ -65,7 +65,7 @@ jobs:
           go install github.com/tc-hib/go-winres@v0.3.3
           installer/build.sh
 
-      - name: Verify both features in every installer
+      - name: Verify all features in every installer
         run: python3 installer/verify_release.py
 
       - name: Write release notes

@@ -3,7 +3,7 @@
   "private": true,
   "description": "Behavior tests for zen-mac-tab-switcher.uc.js",
   "scripts": {
-    "test": "node switcher.test.js"
+    "test": "node switcher.test.js && node glass.test.js"
   },
   "devDependencies": {
     "jsdom": "^31.0.1"

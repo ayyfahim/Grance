@@ -1,6 +1,6 @@
 # Grance ✨
 
-A [Ctrl+Tab switcher](zen-mac-tab-switcher.uc.js) with live previews and a [customizable homepage](#zen-home) with six themes for [Zen Browser](https://zen-browser.app).
+A [Ctrl+Tab switcher](zen-mac-tab-switcher.uc.js) with live previews, a [customizable homepage](#zen-home), and GPU-powered [Sleek Liquid Glass](#sleek-liquid-glass) styling for [Zen Browser](https://zen-browser.app).
 
 ![Demo: hold Ctrl+Tab, cycle, release](screenshots/demo.gif)
 
@@ -17,6 +17,15 @@ The installer built from this checkout includes a local homepage and new tab pag
 Choose a theme at the bottom and use the sliders at the top right to hide the picker, customize the greeting, hide shortcuts or use 24-hour time. Press **/** to search with Google or type a URL. **Focus** starts a 25-minute countdown. Click again to stop it. Preferences and the countdown use local storage.
 
 The loader sets session defaults and respects saved homepage preferences and existing new tab overrides. If Ctrl+T opens the floating URL bar, set `zen.urlbar.replace-newtab` to false in about:config. To keep only the switcher, set the boolean `zen.mac-tab-switcher.home.enabled` to false and restart Zen. Installing the bare switcher userscript alone also leaves Home unchanged.
+
+## Sleek Liquid Glass
+
+Grance includes a native, GPU-composited frosted-glass UI layer (`zen-liquid-glass.uc.js`) with zero extra background apps:
+
+- **Native frosted glass everywhere around your tabs:** Turns on Zen's built-in Windows 11 Acrylic backdrops (window frame, floating compact sidebar, address bar, and right-click menus/popups) and works cleanly with macOS vibrancy too.
+- **GPU-first, zero bloat:** All blurs, specular glass borders, soft hover glows, and springy hover/press animations run on Zen's WebRender GPU compositor. Regular webpages stay crisp, solid, and fast.
+- **Automatic Windows setup & clean restore:** On Windows, the installer pins Zen Browser to your High Performance GPU, ensures Windows Transparency effects are on, and turns off solid title-bar accent colors that otherwise cover up native Acrylic glass. Uninstalling removes only Grance's managed block from `user.js` and restores your previous Windows settings.
+- **Live toggle:** Set `grance.liquid-glass.enabled` to `false` in `about:config` to turn Liquid Glass off immediately (no restart needed). Respects system "Reduce transparency" and "Reduce motion" preferences.
 
 ## Ctrl+Tab switcher
 
@@ -40,7 +49,7 @@ The loader sets session defaults and respects saved homepage preferences and exi
 
 ## Install
 
-**[Download Grance](https://github.com/ayyfahim/Grance/releases/latest)** for Ctrl+Tab and Zen Home. Close Zen before installing. Every installer finds Zen and your profile by itself, installs everything and clears Zen's startup cache. Run it again to **update** or **uninstall** (it asks which).
+**[Download Grance](https://github.com/ayyfahim/Grance/releases/latest)** for Ctrl+Tab, Zen Home, and Sleek Liquid Glass. Close Zen before installing. Every installer finds Zen and your profile by itself, installs everything and clears Zen's startup cache. Run it again to **update** or **uninstall** (it asks which).
 
 | System | Download | How |
 | --- | --- | --- |
@@ -125,6 +134,7 @@ All optional. Create them in `about:config` with the type shown. Changes apply t
 | `zen.mac-tab-switcher.transition` | String | `zoom` | Tab change animation: `zoom`, `fade` or `none` |
 | `zen.mac-tab-switcher.glass` | String | `auto` | Background blur: `auto` (off when Zen renders without a GPU), `on`, `off` |
 | `zen.mac-tab-switcher.select-on-hover` | Boolean | `true` | Highlight a preview when the mouse moves over it |
+| `grance.liquid-glass.enabled` | Boolean | `true` | Turn Sleek Liquid Glass styling on or off live without restarting |
 
 Zen's own settings in **Settings → Tabs** also apply: "Ignore Pending tabs when cycling with Ctrl+Tab" and "Ctrl+Tab cycles within Essential or Workspace tabs only".
 
@@ -144,7 +154,7 @@ Run the installer again and choose **uninstall** (or pass `--uninstall`). By han
 
 - **Description:** Just ctrl+tab and see the magic in Zen Browser
 - **Suggested GitHub topics:** `zen-browser`, `firefox`, `tab-switcher`, `ctrl-tab`, `userchrome`, `userchrome-js`, `fx-autoconfig`, `javascript`, `macos-style`, `go`, `windows-installer`
-- **Version:** 1.2.0 (see [CHANGELOG](CHANGELOG.md))
+- **Version:** 1.3.0 (see [CHANGELOG](CHANGELOG.md))
 - **Tests:** `cd installer && go test ./...` and `cd tests/userscript && npm ci && npm test`. CI runs both on every pull request.
 - **Releasing:** bump `@version` in `zen-mac-tab-switcher.uc.js`, add a `## x.y.z` section to the CHANGELOG, then push a tag `vx.y.z`. GitHub Actions tests, builds and publishes the release with all installers attached.
 - **License:** none specified yet. The bundled `installer/assets/fx/` files carry their own license (fx-autoconfig).

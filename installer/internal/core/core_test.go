@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"testing/fstest"
 	"time"
@@ -428,5 +429,56 @@ func TestHomeLifecycle(t *testing.T) {
 	}
 	if err := syncHome(chrome, true, nil); err != nil || read(t, index) != "existing" {
 		t.Fatal("removed unrelated homepage")
+	}
+}
+
+func TestGlassLifecycle(t *testing.T) {
+	tg := newTarget(t)
+	script := filepath.Join(tg.ProfileDir, "chrome", "JS", glassScript)
+	userJS := filepath.Join(tg.ProfileDir, "user.js")
+
+	// Fresh install writes the script and creates user.js with the managed block.
+	if err := Install(assets(), tg, PartAll, nil); err != nil {
+		t.Fatal(err)
+	}
+	if !fileExists(script) {
+		t.Fatal("missing Liquid Glass script")
+	}
+	got := read(t, userJS)
+	if !strings.Contains(got, glassBlockStart) || !strings.Contains(got, `user_pref("zen.theme.acrylic-sidebar", true);`) {
+		t.Fatalf("unexpected user.js after fresh install:\n%s", got)
+	}
+
+	// Uninstall with no user-owned lines removes both the script and user.js.
+	if err := Uninstall(tg, PartAll, nil); err != nil {
+		t.Fatal(err)
+	}
+	if fileExists(script) || fileExists(userJS) {
+		t.Fatal("Liquid Glass files left behind after uninstall")
+	}
+
+	// Existing user.js lines are preserved across install, update, and uninstall.
+	const userLine = `user_pref("media.av1.enabled", false);` + "\n"
+	mustWrite(t, userJS, userLine)
+	for i := 0; i < 2; i++ {
+		if err := Install(assets(), tg, PartAll, nil); err != nil {
+			t.Fatal(err)
+		}
+		got = read(t, userJS)
+		if !strings.Contains(got, userLine) {
+			t.Fatalf("user.js lost user line on pass %d:\n%s", i, got)
+		}
+		if strings.Count(got, glassBlockStart) != 1 {
+			t.Fatalf("managed block duplicated on pass %d:\n%s", i, got)
+		}
+	}
+	if err := Uninstall(tg, PartAll, nil); err != nil {
+		t.Fatal(err)
+	}
+	if fileExists(script) {
+		t.Fatal("Liquid Glass script not removed on uninstall")
+	}
+	if got := read(t, userJS); got != userLine {
+		t.Fatalf("user.js after uninstall = %q, want %q", got, userLine)
 	}
 }

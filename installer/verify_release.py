@@ -4,7 +4,7 @@ from zipfile import ZipFile
 
 dist = Path("dist")
 core = Path("installer/internal/core")
-payload = [Path("zen-mac-tab-switcher.uc.js"), core / "zen-home.uc.js"]
+payload = [Path("zen-mac-tab-switcher.uc.js"), core / "zen-home.uc.js", core / "zen-liquid-glass.uc.js"]
 payload.extend((core / "zen-home").glob("*"))
 
 with ZipFile(dist / "Grance-macOS.zip") as archive:
@@ -19,4 +19,4 @@ with ZipFile(dist / "Grance-macOS.zip") as archive:
                     raise ValueError(f"{name} missing {source}")
             if name.startswith("grance-macos") and archive.read(f"Grance/.bin/{name}") != binary:
                 raise ValueError(f"Wrong binary in macOS archive: {name}")
-            print(f"{name} includes switcher and Zen Home ({len(payload)} files)")
+            print(f"{name} includes switcher, Zen Home, and Liquid Glass ({len(payload)} files)")
