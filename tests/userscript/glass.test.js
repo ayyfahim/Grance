@@ -5,9 +5,11 @@ const assert = require("assert");
 const { JSDOM } = require("jsdom");
 
 const SCRIPT = path.join(__dirname, "..", "..", "installer", "internal", "core", "zen-liquid-glass.uc.js");
+const HOME_CSS = path.join(__dirname, "..", "..", "installer", "internal", "core", "zen-home", "home.css");
 const src = fs
   .readFileSync(SCRIPT, "utf8")
   .replace(`window.location.href !== "chrome://browser/content/browser.xhtml"`, "false");
+const homeCss = fs.readFileSync(HOME_CSS, "utf8");
 
 function setup(initialEnabled = true) {
   const dom = new JSDOM("<!doctype html><html><head></head><body></body></html>", {
@@ -70,6 +72,25 @@ const tests = {
     assert.equal(observers.size, 1);
     w.dispatchEvent(new w.Event("unload"));
     assert.equal(observers.size, 0);
+  },
+
+  "keeps urlbar underlay, clicked urlbar geometry, selected row contrast, and findbar polished"() {
+    const { doc } = setup(true);
+    const css = doc.getElementById("grance-liquid-glass-style").textContent;
+    assert.ok(css.includes("#zen-urlbar-underlay"), "clips Zen's opaque acrylic underlay inside round corners");
+    assert.ok(css.includes("clip-path: inset(1px round 19px) !important"), "insets underlay clip to prevent corner triangles");
+    assert.ok(
+      css.includes(':root:not([zen-single-toolbar="true"]) #urlbar[breakout-extend]:not([zen-floating-urlbar="true"])'),
+      "centers and insets non-floating clicked top URL bar"
+    );
+    assert.ok(css.includes(".urlbarView-row[selected] *"), "overrides Zen's white-on-light selected suggestion text");
+    assert.ok(css.includes("findbar .findbar-textbox"), "styles Find bar input as a Liquid Glass pill");
+  },
+
+  "uses a unified Liquid Glass focus halo on Zen Home search bar with no detached blue double-ring"() {
+    assert.ok(homeCss.includes("body form:focus-within"), "higher-specificity focus rule works across all Zen Home themes");
+    assert.ok(!homeCss.includes("outline:2px solid #84b4ff"), "removed detached blue double-ring outline");
+    assert.ok(homeCss.includes("@media(forced-colors:active)"), "preserves high-contrast focus accessibility");
   },
 };
 

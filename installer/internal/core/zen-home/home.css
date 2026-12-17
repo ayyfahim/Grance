@@ -91,12 +91,12 @@ button:active{
   transition-timing-function:var(--ease-out);
 }
 button:focus-visible{
-  outline:2px solid #79b0ff;
+  outline:2px solid light-dark(rgba(15,23,42,.42),rgba(255,255,255,.55));
   outline-offset:2px;
 }
 
-#settings,nav,.night #links span,.night form{background:var(--glass);backdrop-filter:blur(24px) saturate(140%);border:var(--edge)}
-#settings{width:40px;height:40px}
+#settings,nav,.night #links span,.night form{background:var(--glass);backdrop-filter:blur(26px) saturate(165%);border:var(--edge)}
+#settings{width:40px;height:40px;box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.75),rgba(255,255,255,.20)),0 4px 16px light-dark(rgba(9,29,50,.10),rgba(0,0,0,.24))}
 #settings svg{transition:transform 320ms var(--ease-spring)}
 #settings:hover{transform:scale(1.06);box-shadow:0 6px 20px rgba(0,0,0,.18)}
 #settings:hover svg{transform:rotate(28deg)}
@@ -107,10 +107,10 @@ button:focus-visible{
   position:fixed;
   inset:76px 32px auto auto;
   margin:0;
-  background:light-dark(#f8fafdf2,#182130f0);
-  backdrop-filter:blur(28px) saturate(160%);
-  border:var(--edge);
-  box-shadow:0 18px 56px rgba(8,18,32,.34);
+  background:light-dark(rgba(248,250,253,.84),rgba(20,26,38,.78));
+  backdrop-filter:blur(36px) saturate(185%);
+  border:1px solid light-dark(rgba(15,23,42,.10),rgba(255,255,255,.18));
+  box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.90),rgba(255,255,255,.22)),0 22px 58px light-dark(rgba(15,23,42,.18),rgba(0,0,0,.52));
   border-radius:22px;
   padding:18px 20px 20px;
   color:inherit;
@@ -321,6 +321,10 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.18)}
   cursor:pointer;
   background:none;
 }
+.color-chip input[type="color"]::-moz-color-swatch{
+  border:1px solid light-dark(rgba(15,23,42,.16),rgba(255,255,255,.26));
+  border-radius:6px;
+}
 #gradAuto{
   padding:6px 10px;
   border-radius:10px;
@@ -330,8 +334,8 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.18)}
 }
 #gradAuto:hover{background:light-dark(#0000001a,#ffffff26)}
 
-#person{background:light-dark(#0001,#fff2);border-radius:8px;padding:6px 8px;width:126px;transition:background-color 160ms ease}
-#person:focus{outline:2px solid #69aaff;background:light-dark(#00000008,#ffffff18)}
+#person{background:light-dark(#0001,#fff2);border-radius:8px;padding:6px 8px;width:126px;transition:background-color 160ms ease,box-shadow 160ms ease}
+#person:focus{outline:none;box-shadow:0 0 0 2px light-dark(rgba(15,23,42,.20),rgba(255,255,255,.30));background:light-dark(#00000008,#ffffff18)}
 input[type="checkbox"]{accent-color:#4b84d8;width:16px;height:16px;cursor:pointer}
 
 main,section,a{flex-direction:column;justify-content:center;text-shadow:var(--shadow)}
@@ -341,24 +345,32 @@ main{min-height:100svh;padding:90px 0 125px;gap:35px}
 article{width:min(570px,89vw)}
 
 form{
-  border-radius:40px;
+  border-radius:999px;
   background:var(--glass);
-  backdrop-filter:blur(22px) saturate(140%);
+  backdrop-filter:blur(28px) saturate(175%);
   border:var(--edge);
-  box-shadow:0 8px 32px #091d3228;
+  box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.82),rgba(255,255,255,.22)),0 8px 30px light-dark(rgba(9,29,50,.12),rgba(0,0,0,.32));
   color:inherit;
   padding:0 11px 0 21px;
   gap:14px;
   height:58px;
   transition:transform 240ms var(--ease-out),box-shadow 240ms var(--ease-out),background-color 200ms ease,border-color 200ms ease;
 }
-form:hover{box-shadow:0 10px 36px #091d3236}
+form:hover{
+  background:var(--glass-hover);
+  border-color:light-dark(rgba(15,23,42,.18),rgba(255,255,255,.30));
+  box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.88),rgba(255,255,255,.26)),0 10px 36px light-dark(rgba(9,29,50,.16),rgba(0,0,0,.38));
+}
 form input{outline:none;font-size:16px;min-width:0;flex:1;letter-spacing:-.35px}
-form:focus-within{
-  outline:2px solid #84b4ff;
-  outline-offset:1px;
+body form:focus-within{
+  outline:none;
+  background:var(--glass-hover);
+  border-color:light-dark(rgba(15,23,42,.26),rgba(255,255,255,.46));
   transform:translateY(-1px);
-  box-shadow:0 14px 40px #091d3242;
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255,255,255,.92),rgba(255,255,255,.34)),
+    0 0 0 3px light-dark(rgba(15,23,42,.08),rgba(255,255,255,.15)),
+    0 16px 42px light-dark(rgba(9,29,50,.16),rgba(0,0,0,.42));
 }
 form button{width:36px;height:36px}
 form button:hover{transform:translateX(2px) scale(1.06)}
@@ -403,7 +415,7 @@ nav{
   transform:translateX(-50%);
   padding:5px;
   border-radius:30px;
-  box-shadow:0 8px 30px #06122938;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 8px 30px #06122938;
   gap:3px;
   color:white;
   --glass:#15182590;
@@ -467,7 +479,8 @@ i:last-child{height:37%;width:1.5px;background:coral}
   gap:7px;
   border:var(--edge);
   background:var(--glass);
-  backdrop-filter:blur(20px);
+  backdrop-filter:blur(24px) saturate(165%);
+  box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.75),rgba(255,255,255,.20)),0 4px 16px light-dark(rgba(9,29,50,.10),rgba(0,0,0,.24));
   padding:0 15px;
 }
 #focus b{font-size:13px;font-weight:520;font-variant-numeric:tabular-nums}
@@ -529,7 +542,8 @@ body.orbit:after{
   font-size:24px;
   background:var(--glass);
   border:var(--edge);
-  backdrop-filter:blur(20px);
+  backdrop-filter:blur(24px) saturate(165%);
+  box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.75),rgba(255,255,255,.20)),0 4px 16px light-dark(rgba(9,29,50,.10),rgba(0,0,0,.24));
 }
 #addSite:hover{transform:scale(1.06) rotate(90deg)}
 #addSite:active{transform:scale(0.92) rotate(90deg)}
@@ -542,12 +556,12 @@ body.orbit:after{
 /* Shortcut editor dialog with smooth entrance */
 #editor{
   color:inherit;
-  background:light-dark(#fafbfdf5,#182436f5);
-  backdrop-filter:blur(24px);
-  border:var(--edge);
+  background:light-dark(rgba(248,250,253,.88),rgba(20,26,38,.84));
+  backdrop-filter:blur(36px) saturate(185%);
+  border:1px solid light-dark(rgba(15,23,42,.10),rgba(255,255,255,.18));
   border-radius:22px;
   padding:24px;
-  box-shadow:0 22px 70px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.90),rgba(255,255,255,.22)),0 22px 70px rgba(0,0,0,.40);
   opacity:0;
   transform:translateY(10px) scale(0.95);
   transition:
@@ -566,11 +580,11 @@ body.orbit:after{
   transition:opacity 220ms ease;
 }
 #shortcutForm{display:block;background:none;color:inherit;width:min(315px,70vw);height:auto;padding:0;border:0;box-shadow:none;outline:none;backdrop-filter:none}
-#shortcutForm:hover,#shortcutForm:focus-within{transform:none;box-shadow:none;outline:none}
+#shortcutForm:hover,body #shortcutForm:focus-within{transform:none;box-shadow:none;outline:none;background:none;border-color:transparent}
 #editTitle{font-size:19px}
 #editor label{display:grid;grid-template-columns:1fr;gap:7px;font-size:13px;margin-top:14px}
-#editor input{width:100%;background:light-dark(#0001,#fff1);border-radius:10px;padding:11px;font-size:15px}
-#editor input:focus{outline:2px solid #69aaff}
+#editor input{width:100%;background:light-dark(#0001,#fff1);border-radius:10px;padding:11px;font-size:15px;transition:background-color 160ms ease,box-shadow 160ms ease}
+#editor input:focus{outline:none;box-shadow:0 0 0 2px light-dark(rgba(15,23,42,.22),rgba(255,255,255,.32))}
 #actions{display:flex;gap:8px;margin-top:24px;justify-content:flex-end}
 #actions button{width:auto;height:36px;padding:0 15px;border-radius:12px;font-weight:520}
 #removeSite{color:light-dark(#b21f32,#ff9da4);margin-right:auto}
@@ -625,6 +639,9 @@ body[data-scheme="dark"] main{background:none}
   .night #time{margin-top:10px;font-size:26px}
   .sage main{padding-bottom:145px}
   main{gap:24px;padding:75px 0 110px}
+}
+@media(forced-colors:active){
+  body form:focus-within,#person:focus,#editor input:focus{outline:2px solid Highlight;outline-offset:2px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{transition:none !important;animation:none !important}

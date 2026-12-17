@@ -4,11 +4,11 @@
 
 ### New
 
-- **Sleek Liquid Glass UI (`zen-liquid-glass.uc.js`).** Frosted glass styling across Zen Browser's window frame, floating compact sidebar, address bar, menus, popups, and Find bar, with crisp specular edges, soft hover glows, and smooth GPU-composited motion—while keeping webpages crisp, solid, and fast.
+- **Sleek Liquid Glass UI (`zen-liquid-glass.uc.js`).** Frosted glass styling across Zen Browser's window frame, floating compact sidebar, centered pill address bar, Spotlight and top-bar URL palettes, menus, popups, and floating pill Find bar, with true round corners, crisp Light/Dark suggestion readability, specular edges, and smooth GPU-composited motion—while keeping webpages crisp, solid, and fast.
 - **GPU-first native backdrop setup.** Automatically configures Zen's native Windows 11 Acrylic backdrops (window, compact sidebar, address bar, and popups) and WebRender GPU compositing through a clean managed block in `user.js` (zero extra background helper apps, and existing user preferences are preserved).
 - **Automatic Windows GPU & glass tuning.** On Windows, the installer pins Zen Browser to your High Performance GPU, ensures Transparency effects are enabled, and turns off solid title-bar accent colors that hide native Acrylic glass. Uninstalling restores your original Windows settings.
 - **Live toggle & accessibility.** Set `grance.liquid-glass.enabled` to `false` in `about:config` to toggle Liquid Glass on or off without restarting. Respects OS "Reduce transparency" and "Reduce motion" settings.
-- **Zen Home customization upgrades.** Added custom wallpaper picker, gradient and opacity controls, appearance toggle, and smoother animations.
+- **Zen Home customization & glass polish.** Added custom wallpaper picker, gradient and opacity controls, appearance toggle, unified Liquid Glass focus halos across all themes, frosted panels and dialogs, and smoother animations.
 
 ## 1.2.0
 

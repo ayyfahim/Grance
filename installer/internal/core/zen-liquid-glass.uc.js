@@ -42,7 +42,7 @@
   --lg-pill-hover: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.14));
   --lg-tab-hover: light-dark(rgba(15, 23, 42, 0.06), rgba(255, 255, 255, 0.095));
   --lg-tab-active: light-dark(rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.16));
-  --lg-row-selected: light-dark(rgba(15, 23, 42, 0.075), rgba(255, 255, 255, 0.14));
+  --lg-row-selected: light-dark(rgba(15, 23, 42, 0.095), rgba(255, 255, 255, 0.14));
 
   /* Delicate dual-rim refractive glass borders */
   --lg-hairline: light-dark(rgba(15, 23, 42, 0.085), rgba(255, 255, 255, 0.14));
@@ -165,7 +165,37 @@
 
   #urlbar[breakout-extend] {
     border: none !important;
+    border-radius: 20px !important;
+    corner-shape: round !important;
     box-shadow: none !important;
+  }
+
+  /* Keep Zen's opaque acrylic underlay strictly inside the 20px round card so dark/light corners never poke out */
+  #zen-urlbar-underlay {
+    border-radius: 20px !important;
+    corner-shape: round !important;
+    clip-path: inset(1px round 19px) !important;
+  }
+
+  /* Keep top-bar clicked URL bar sleek, centered, and cleanly inset below the top window edge */
+  :root:not([zen-single-toolbar="true"]) #urlbar[breakout-extend]:not([zen-floating-urlbar="true"]) {
+    top: 4px !important;
+    left: 50% !important;
+    translate: -50% 0% !important;
+    width: min(740px, calc(100vw - 32px)) !important;
+    max-width: min(740px, calc(100vw - 32px)) !important;
+    --urlbar-container-height: 48px !important;
+    --urlbar-margin-inline: 12px !important;
+  }
+
+  :root:not([zen-single-toolbar="true"]) #urlbar[breakout-extend]:not([zen-floating-urlbar="true"]) > .urlbar-input-container {
+    padding-inline: 14px !important;
+    gap: 4px !important;
+  }
+
+  :root:not([zen-single-toolbar="true"]) #urlbar[breakout-extend]:not([zen-floating-urlbar="true"]) #identity-box {
+    margin-inline-start: 2px !important;
+    margin-inline-end: 6px !important;
   }
 
   #urlbar[breakout-extend] .urlbar-background {
@@ -209,9 +239,39 @@
     background: var(--lg-elevated-bg) !important;
     backdrop-filter: blur(44px) saturate(190%) !important;
     border: 1px solid var(--lg-hairline-strong) !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
     corner-shape: round !important;
-    box-shadow: var(--lg-specular-top), var(--lg-specular-ring), var(--lg-shadow-card) !important;
+    box-shadow: var(--lg-specular-top), var(--lg-specular-ring), 0 8px 26px light-dark(rgba(15, 23, 42, 0.12), rgba(0, 0, 0, 0.44)) !important;
+    margin-inline: 8px !important;
+    padding-inline: 6px !important;
+  }
+
+  findbar:not([hidden]) {
+    margin-block: 6px 8px !important;
+  }
+
+  findbar .findbar-textbox {
+    background: var(--lg-pill-bg) !important;
+    border: 1px solid var(--lg-hairline) !important;
+    border-radius: 999px !important;
+    corner-shape: round !important;
+    padding: 4px 12px !important;
+    outline: none !important;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 180ms ease !important;
+  }
+
+  findbar .findbar-textbox:focus {
+    background: var(--lg-pill-hover) !important;
+    border-color: var(--lg-hairline-strong) !important;
+    outline: none !important;
+    box-shadow: var(--lg-specular-top), 0 0 0 2.5px light-dark(rgba(15, 23, 42, 0.10), rgba(255, 255, 255, 0.16)) !important;
+  }
+
+  findbar .findbar-find-previous,
+  findbar .findbar-find-next,
+  findbar .findbar-closebutton {
+    border-radius: 999px !important;
+    corner-shape: round !important;
   }
 }
 
@@ -275,6 +335,25 @@
   box-shadow: var(--lg-specular-top), 0 1px 6px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.24)) !important;
 }
 
+.urlbarView-row[selected] * {
+  color: light-dark(rgba(15, 23, 42, 0.94), rgba(248, 251, 255, 0.96)) !important;
+}
+
+.urlbarView-row[selected] :is(.urlbarView-url, .urlbarView-url *, .urlbarView-title-separator, .urlbarView-title-separator::before) {
+  color: light-dark(rgba(15, 23, 42, 0.62), rgba(218, 228, 245, 0.72)) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-favicon {
+  background-color: transparent !important;
+  fill: light-dark(rgba(15, 23, 42, 0.78), rgba(248, 251, 255, 0.92)) !important;
+  stroke: light-dark(rgba(15, 23, 42, 0.78), rgba(248, 251, 255, 0.92)) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-shortcutContent {
+  color: light-dark(rgba(15, 23, 42, 0.84), rgba(248, 251, 255, 0.92)) !important;
+  background-color: light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.14)) !important;
+}
+
 toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
 toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack,
 #tabs-newtab-button,
@@ -327,6 +406,7 @@ menu:not([disabled="true"]):hover,
 
   #tabbrowser-tabs .tabbrowser-tab .tab-background,
   .urlbarView-row,
+  findbar .findbar-textbox,
   toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
   toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack,
   #tabs-newtab-button,
