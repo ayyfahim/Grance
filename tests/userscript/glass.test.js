@@ -41,11 +41,13 @@ function setup(initialEnabled = true) {
 }
 
 const tests = {
-  "injects Liquid Glass stylesheet by default"() {
+  "injects Liquid Glass stylesheet in XHTML namespace by default"() {
     const { w, doc } = setup(true);
     const style = doc.getElementById("grance-liquid-glass-style");
     assert.ok(style, "style element should be injected");
-    assert.ok(style.textContent.includes("backdrop-filter: blur(42px)"));
+    assert.equal(style.namespaceURI, "http://www.w3.org/1999/xhtml");
+    assert.ok(style.textContent.includes("backdrop-filter: blur(44px)"));
+    assert.ok(style.textContent.includes("corner-shape: round !important"));
     assert.ok(style.textContent.includes("prefers-reduced-transparency: reduce"));
     assert.ok(style.textContent.includes("prefers-reduced-motion: reduce"));
     assert.equal(w.gGranceLiquidGlass.enabled, true);
